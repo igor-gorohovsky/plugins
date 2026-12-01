@@ -1,5 +1,5 @@
 diff --git a/claude-code/README.md b/claude-code/README.md
-index 2fa88a2..445b4d4 100644
+index 2fa88a2..6dc32ef 100644
 --- a/claude-code/README.md
 +++ b/claude-code/README.md
 @@ -4,49 +4,42 @@ i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked
@@ -92,7 +92,15 @@ index 2fa88a2..445b4d4 100644
  | [`/setup-istack`](./skills/setup-istack/SKILL.md) | you want to pick which models istack uses per role. detects your models and writes a config rule. |
  | [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
  | [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
-@@ -210,15 +202,15 @@ help:              /igoroh-help which skill should i use to review this branch?
+@@ -158,6 +150,7 @@ to keep [`/igoroh-mode`](./skills/igoroh-mode/SKILL.md) on across turns, pick it
+ | [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
+ | [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
+ | [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
++| [`/pr`](./skills/pr/SKILL.md) | you're writing or updating a PR description. a summary, evidence, and merge danger template that shows the PR as it is now, never a log of rounds. |
+ 
+ </details>
+ 
+@@ -210,15 +203,15 @@ help:              /igoroh-help which skill should i use to review this branch?
  
  </details>
  
@@ -113,7 +121,7 @@ index 2fa88a2..445b4d4 100644
  
  ## principles
  
-@@ -258,17 +250,13 @@ twenty-four short skills, one principle each. `igoroh-mode` indexes them inline
+@@ -258,17 +251,13 @@ twenty-four short skills, one principle each. `igoroh-mode` indexes them inline
  
  ## not shipped here
  
@@ -135,7 +143,7 @@ index 2fa88a2..445b4d4 100644
  
  ## make it yours
  
-@@ -280,12 +268,6 @@ models are configurable too. type [`/setup-istack`](./skills/setup-istack/SKILL.
+@@ -280,12 +269,6 @@ models are configurable too. type [`/setup-istack`](./skills/setup-istack/SKILL.
  
  when a default changes, a rule written before the change still pins the old default until you run `/setup-istack` again. that run replaces the old defaults it recognizes and keeps any other role whose model differs from the default. to drop a pin it does not recognize, delete that role's line or the file first.
  

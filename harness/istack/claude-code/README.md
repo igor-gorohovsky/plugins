@@ -150,6 +150,7 @@ the skill stays in the chat once loaded, but its pull fades over a long chat. st
 | [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
 | [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
 | [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
+| [`/pr`](./skills/pr/SKILL.md) | you're writing or updating a PR description. a summary, evidence, and merge danger template that shows the PR as it is now, never a log of rounds. |
 
 </details>
 
