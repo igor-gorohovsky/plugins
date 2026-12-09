@@ -47,7 +47,7 @@ Never write a seat you have not confirmed this machine can run.
 Overwrite `~/.claude/rules/istack-models.md` whole, with no frontmatter. Claude Code loads it into every session, so keep it to these lines:
 
 ```
-# istack roles: `role: seat[, seat]`. A seat is `<opus|sonnet|haiku|fable> <effort>`, `pi <provider/model> <effort>`, `codex <model> <effort>`, or `inherit-parent`. Workers start through istack-worker, per the istack workers doc.
+# istack roles: `role: seat[, seat]`. A seat is `<opus|sonnet|haiku|fable> <effort>`, `pi <provider/model> <effort>`, `codex <model> <effort>`, or `inherit-parent`.
 # budget: medium (high)
 feature, refactoring: pi opencode-go/deepseek-v4.1-flash high
 ...one line per role...

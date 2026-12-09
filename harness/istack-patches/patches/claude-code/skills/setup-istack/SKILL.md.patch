@@ -1,5 +1,5 @@
 diff --git a/claude-code/skills/setup-istack/SKILL.md b/claude-code/skills/setup-istack/SKILL.md
-index 54cf8d7..06bde64 100644
+index 54cf8d7..79c64a8 100644
 --- a/claude-code/skills/setup-istack/SKILL.md
 +++ b/claude-code/skills/setup-istack/SKILL.md
 @@ -1,82 +1,68 @@
@@ -93,7 +93,7 @@ index 54cf8d7..06bde64 100644
 -arena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-neon-xhigh
 -swarm workers: claude-opus-5-5-high-fast
 -interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
-+# istack roles: `role: seat[, seat]`. A seat is `<opus|sonnet|haiku|fable> <effort>`, `pi <provider/model> <effort>`, `codex <model> <effort>`, or `inherit-parent`. Workers start through istack-worker, per the istack workers doc.
++# istack roles: `role: seat[, seat]`. A seat is `<opus|sonnet|haiku|fable> <effort>`, `pi <provider/model> <effort>`, `codex <model> <effort>`, or `inherit-parent`.
 +# budget: medium (high)
 +feature, refactoring: pi opencode-go/deepseek-v4.1-flash high
 +...one line per role...
