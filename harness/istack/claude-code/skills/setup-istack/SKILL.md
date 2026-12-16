@@ -1,18 +1,17 @@
 ---
 name: setup-istack
-description: Configure which harness and model each istack role runs on, and at what reasoning budget. Writes ~/.claude/rules/istack-models.md and installs istack-worker. Use for /setup-istack, "configure istack models", "istack budget", or changing istack's model choices.
+description: Configure which harness and model each istack role runs on, and at what reasoning budget. Writes ~/.claude/rules/istack-models.md. Use for /setup-istack, "configure istack models", "istack budget", or changing istack's model choices.
 ---
 
 # Setup istack
 
-istack runs its workers in Rex or Herdr, per [the workers doc](../../docs/workers.md). This skill writes the role table those workers read, `~/.claude/rules/istack-models.md`, and puts `istack-worker` on the PATH.
+istack runs its workers in Rex or Herdr, per [the workers doc](../../docs/workers.md). This skill writes the role table those workers read, `~/.claude/rules/istack-models.md`, with one line for every role in [Role defaults](#role-defaults).
 
 ## Steps
 
-### 1. Install and check
+### 1. Check the multiplexer
 
-1. Link the script: `ln -sf <istack>/scripts/istack-worker ~/.local/bin/istack-worker`, where `<istack>` is the folder that holds this skill's `skills/` folder. Check `istack-worker --help` runs.
-2. Check the multiplexer: `REX_BLOCK` is set and `rex ls` succeeds (Rex), or `HC_TERMINAL_ID` is set and `hc ls` succeeds (Herdr). If neither, tell the user that istack needs Claude Code running inside Rex or Herdr, and finish the remaining steps anyway.
+Check that `REX_BLOCK` is set and `rex ls` succeeds (Rex), or `HC_TERMINAL_ID` is set and `hc ls` succeeds (Herdr). If neither, tell the user that istack needs Claude Code running inside Rex or Herdr, and finish the remaining steps anyway.
 
 ### 2. Detect the seats
 
@@ -27,7 +26,7 @@ Never write a seat you have not confirmed this machine can run.
 
 ### 3. Load the current table
 
-`istack-worker roles` prints every role with its current seats: lines from `~/.claude/rules/istack-models.md`, and the script's defaults for roles the file lacks. Treat the file's `# budget` line as the current budget. Drop a line whose role the script does not know, and list it in step 4.
+Read `~/.claude/rules/istack-models.md`. Each role in [Role defaults](#role-defaults) takes its seats from the file's line for it, or its default when the file has no such line. Treat the file's `# budget` line as the current budget. Drop a line whose role is not in Role defaults, and list it in step 4.
 
 ### 4. Budget, map, and confirm
 
@@ -40,7 +39,7 @@ Never write a seat you have not confirmed this machine can run.
 
 **(b) Apply it.** Set the effort, the last token of every seat, to `max`, `xhigh`, `high`, or `medium`. `inherit-parent` does not change.
 
-**(c) Show the roles and confirm.** Show every role with its seats. Ask whether to accept as-is or change specific roles, offering the detected seats. A panel role (`arena runners`, `architect runners`, `interrogate reviewers`) runs one worker per seat, so its list length sets the fan-out. Keep at least two families in a panel role so the panel stays diverse. `arena cross-judge pool` is ordered by preference, and its judge is the first seat whose family differs from the parent chat's. Workers that read MCP data or transcripts move to Claude Code on their own (`--claude`), so a pi seat is fine for every role.
+**(c) Show the roles and confirm.** Show every role with its seats. Ask whether to accept as-is or change specific roles, offering the detected seats. A panel role (`arena runners`, `architect runners`, `interrogate reviewers`) runs one worker per seat, so its list length sets the fan-out. Keep at least two families in a panel role so the panel stays diverse. `arena cross-judge pool` is ordered by preference, and its judge is the first seat whose family differs from the parent chat's. A worker that reads MCP data or transcripts runs on Claude Code whatever its seat, per the workers doc, so a pi seat is fine for every role.
 
 ### 5. Write the file
 
@@ -53,7 +52,13 @@ feature, refactoring: pi opencode-go/deepseek-v4.1-flash high
 ...one line per role...
 ```
 
-Then run `istack-worker roles`. It fails on any seat it cannot read. Fix the line and rerun until it prints every role.
+Then read the file back and check it against the grammar in its first line:
+
+- Every role in [Role defaults](#role-defaults) has exactly one line, and no other role has one.
+- Every seat matches the grammar in the first line, with an effort of `low`, `medium`, `high`, `xhigh`, or `max`. There is no `auto` seat.
+- Every panel role keeps seats from at least two families.
+
+Fix any line that fails and check again.
 
 ### 6. Confirm
 
@@ -66,3 +71,24 @@ Check whether the project has a way to drive the real app for proof (a `verify` 
 ### 8. Offer a formal verification skill (optional)
 
 Check whether the project already has a formal verification skill (a project skill that runs a model checker, a proof, or another verifier against the code). If not, offer once: "want a formal verification skill, so agents can prove a key property of your code holds in every case in scope, not only the cases tests reach? I can generate one with /istack:create-formal-verification-skill." On yes, run the **create-formal-verification-skill** skill. On no, move on without pushing.
+
+## Role defaults
+
+Setup starts from these seats and writes a line for every role. They are the only source of defaults: workers read the role table and nothing else.
+
+```
+feature, refactoring: sonnet high
+bug-fix: sonnet high
+perf-issue: sonnet high
+hillclimb: sonnet high
+judgment and prose: opus high
+hardest tasks: opus high
+how explorer: sonnet high
+how explainer: opus high
+why investigators: sonnet high
+arena runners: opus high, sonnet high
+arena cross-judge pool: opus high
+swarm workers: sonnet high
+architect runners: opus high, sonnet high
+interrogate reviewers: opus high, sonnet high
+```

@@ -22,18 +22,18 @@ istack lives in the local `igor-plugins` marketplace at `~/projects/plugins`:
 
 claude code prefixes plugin commands, so `/igoroh-mode` is `/istack:igoroh-mode`. the plugin loads from this checkout, so a commit here reaches new sessions at once. a running session picks it up with `/reload-plugins`.
 
-istack needs claude code running inside herdr: workers are herdr terminals. [`docs/workers.md`](./docs/workers.md) says how they start, how panels run, and what happens without herdr.
+istack needs claude code running inside rex or herdr: workers are terminals there. [`docs/workers.md`](./docs/workers.md) says how they start, how panels run, and what happens without either.
 
 ## get started
 
 two steps:
 
-1. run [`/istack:setup-istack`](./skills/setup-istack/SKILL.md). it puts `istack-worker` on your path, asks for a reasoning budget, and writes a seat (harness, model, effort) for each role to `~/.claude/rules/istack-models.md`.
+1. run [`/istack:setup-istack`](./skills/setup-istack/SKILL.md). it asks for a reasoning budget and writes a seat (harness, model, effort) for each role to `~/.claude/rules/istack-models.md`.
 2. use [`/istack:igoroh-mode`](./skills/igoroh-mode/SKILL.md) whenever you're doing anything that requires rigor.
 
 new here? the [istack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/istack:igoroh-help`](./skills/igoroh-help/SKILL.md).
 
-that's it. the other skills are situational, and the mode skill uses them for you as needed. the role table splits work by model strength: code delegates (feature, refactoring, bug fix, perf, hillclimb) go to a fast code seat, while the hardest changes, prose, and judgment go to opus. panels mix families. `istack-worker roles` prints what each role runs right now.
+that's it. the other skills are situational, and the mode skill uses them for you as needed. the role table splits work by model strength: code delegates (feature, refactoring, bug fix, perf, hillclimb) go to a fast code seat, while the hardest changes, prose, and judgment go to opus. panels mix families. `~/.claude/rules/istack-models.md` shows what each role runs right now.
 
 ## usage
 
@@ -207,9 +207,9 @@ help:              /igoroh-help which skill should i use to review this branch?
 
 [`/igoroh-mode`](./skills/igoroh-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every worker it starts.
 
-every subagent is a worker: an interactive claude code, pi, or codex session in its own herdr terminal, started by [`istack-worker`](./scripts/istack-worker) from a role in `~/.claude/rules/istack-models.md`. a code delegate's brief points it at `igoroh-mode`, so it reads the principles before it writes code. workers that read slack, notion, meetings, or session transcripts run on claude code, because that data stays on claude.
+every subagent is a worker: an interactive claude code, pi, or codex session in its own rex or herdr terminal, started from a role in `~/.claude/rules/istack-models.md` by the steps in [`docs/workers.md`](./docs/workers.md). a code delegate's brief points it at `igoroh-mode`, so it reads the principles before it writes code. workers that read slack, notion, meetings, or session transcripts run on claude code, because that data stays on claude.
 
-fan-outs (`/swarm`, `/arena`, `/interrogate`, `/how`, `/why`, `/reflect`) run as panels: the chat starts several workers at once, retries one that ends without a report, and then reruns their findings, starts a judge from another model family, or starts a synthesizer over the reports. you watch every worker in herdr's sidebar.
+fan-outs (`/swarm`, `/arena`, `/interrogate`, `/how`, `/why`, `/reflect`) run as panels: the chat starts several workers at once, retries one that ends without a report, and then reruns their findings, starts a judge from another model family, or starts a synthesizer over the reports. you watch every worker in the multiplexer's sidebar.
 
 [Comment Sicko](./skills/no-comments/references/comment-sicko.md) is a comment reviewer that [`/no-comments`](./skills/no-comments/SKILL.md) runs as a worker, then audits its findings.
 

@@ -4,7 +4,7 @@ One attempt at a hard design locks in the first shape the model thought of. `/is
 
 The two most common design mistakes are taking the agent's first design and polishing a plan that no code has tested. This page fixes both. You plan through code. Prototypes answer the open questions, a README or tutorial sets the target, and the written plan comes last.
 
-Every fan-out on this page runs the same way. Each worker is an agent in its own Herdr terminal, started by `istack-worker`. One worker per seat of the role, so a mixed panel means mixed model families. You watch them in Herdr's sidebar and steer one with `hc send <name> "<text>"`. The [workers doc](../../docs/workers.md) has the mechanics.
+Every fan-out on this page runs the same way. Each worker is an agent in its own terminal of Rex or Herdr. One worker per seat of the role, so a mixed panel means mixed model families. You watch them in the multiplexer's sidebar. The [workers doc](../../docs/workers.md) has the mechanics.
 
 ![Three robots draft competing bridge models at their own tables under /architect, /arena, and /interrogate panels, while a judge robot with a clipboard inspects skeptically.](./images/design.jpg)
 
@@ -40,7 +40,7 @@ flowchart LR
     H --> I[Verify]
 ```
 
-The panel comes from your [`/istack:setup-istack`](../../skills/setup-istack/SKILL.md) configuration, which runs one worker per seat of the `arena runners` role. `istack-worker roles` prints the seats, and you can adjust them per task. Ask for more candidates when the decision matters, fewer when it doesn't:
+The panel comes from your [`/istack:setup-istack`](../../skills/setup-istack/SKILL.md) configuration, which runs one worker per seat of the `arena runners` role. `~/.claude/rules/istack-models.md` lists the seats, and you can adjust them per task. Ask for more candidates when the decision matters, fewer when it doesn't:
 
 ```text
 /istack:arena this, 5 candidates. the cache key format is expensive to change later.

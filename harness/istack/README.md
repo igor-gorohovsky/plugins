@@ -5,7 +5,7 @@ This folder is generated from `harness/pstack/claude-code` by `node scripts/gene
 The script runs the upstream generator, then copies the tree here and renames `pstack` to `istack` and `poteto` to `igoroh` in paths and text. URLs and the author credit keep their upstream spelling. Then it applies istack's own changes from `harness/istack-patches`:
 
 - `patches/<path>.patch` changes or deletes the upstream file `<path>`.
-- `files/<path>` is a file with no upstream source, such as `claude-code/scripts/istack-worker`.
+- `files/<path>` is a file with no upstream source, such as `claude-code/docs/workers.md`.
 
 Paths are relative to `harness/istack/`. To change istack, edit this folder, then run `node scripts/generate-istack-tree.mjs --record`. It rewrites `harness/istack-patches` from this folder, and `node scripts/generate-istack-tree.mjs --check` then passes.
 

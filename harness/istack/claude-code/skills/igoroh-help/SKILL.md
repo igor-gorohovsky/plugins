@@ -26,7 +26,7 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `~/.claude/rules/istack-models.md`, or no `istack-worker` on the PATH, means `/istack:setup-istack` hasn't run, so every role uses `istack-worker`'s default seat.
+- No `~/.claude/rules/istack-models.md` means `/istack:setup-istack` hasn't run, so every role uses the default seat that setup lists.
 - With neither `REX_BLOCK` nor `HC_TERMINAL_ID` set, Claude Code is not running inside Rex or Herdr, so no worker can start.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
@@ -39,7 +39,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 ## Get set up
 
 1. Install with `/plugin install istack@igor-plugins`, from the local marketplace at `~/projects/plugins`. Run Claude Code inside Rex or Herdr.
-2. Run [`/istack:setup-istack`](../setup-istack/SKILL.md). It links `istack-worker`, asks for a reasoning budget, maps a seat (harness, model, effort) to each role, and writes `~/.claude/rules/istack-models.md`. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
+2. Run [`/istack:setup-istack`](../setup-istack/SKILL.md). It asks for a reasoning budget, maps a seat (harness, model, effort) to each role, and writes `~/.claude/rules/istack-models.md`. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/istack:igoroh-mode`, a goal, and a check that can pass or fail.
 
 Installing changes nothing until the user invokes a skill. Only `/setup-istack` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
@@ -134,11 +134,11 @@ Principles are one-rule skills that `/igoroh-mode` reads and cites in its replie
 |---|---|
 | The mode stopped applying after a few turns | Start each new task with `/istack:igoroh-mode`. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
-| A new model choice had no effect | Workers read `~/.claude/rules/istack-models.md` at launch. `istack-worker roles` shows what runs now. |
-| A worker sits `blocked` | It needs a person. `istack-worker read --name <name>` shows its question. |
+| A new model choice had no effect | Workers read `~/.claude/rules/istack-models.md` at launch, so only workers started after the change use it. |
+| A worker sits `blocked` | It needs a person. Its screen shows the question: read it per the [workers doc](../../docs/workers.md#read-steer-stop). |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
 | A skill didn't load on its own | Only `/istack:setup-istack` loads from the user's words. The others load when the user types them or when `/igoroh-mode` runs them, and it doesn't run every skill. |
-| Parallel workers overwrote each other | Give each worker its own worktree as its `--cwd`. |
+| Parallel workers overwrote each other | Give each worker its own worktree as its directory. |
 | An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
 

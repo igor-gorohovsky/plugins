@@ -1,5 +1,5 @@
 diff --git a/claude-code/skills/igoroh-mode/playbooks/opening-a-pr.md b/claude-code/skills/igoroh-mode/playbooks/opening-a-pr.md
-index e7367ed..db8a571 100644
+index e7367ed..49e235d 100644
 --- a/claude-code/skills/igoroh-mode/playbooks/opening-a-pr.md
 +++ b/claude-code/skills/igoroh-mode/playbooks/opening-a-pr.md
 @@ -2,8 +2,29 @@
@@ -34,4 +34,4 @@ index e7367ed..db8a571 100644
 +
 +**Babysit.** Opening a PR does not start a babysit. Post the URL and keep building. Finish the phase or stack first. Run a separate babysit pass only when the user asks for one after the whole stack exists. A babysit for each new PR stalls the build and spends checks on commits later waves restart. Push back when feedback drifts from intent.
 +
-+A worker that opens a PR runs the review gate and `/no-comments`, and posts the URL. A pi or Codex worker cannot run Claude Code commands, so it reports with the diff uncommitted. Run both in its worktree, then `istack-worker send` it to commit and open the PR. It returns to the parent without babysitting, unless it is an Autopilot-full or Autopilot-stack owner. That owner's brief assigns the babysit loop and is the ask `playbooks/babysit.md` waits for. The owner starts the loop after its code-ready report, reports merge-ready, and is exempt from the rules here and in `playbooks/babysit.md` that hold babysitting until a whole stack is built.
++A worker that opens a PR runs the review gate and `/no-comments`, and posts the URL. A pi or Codex worker cannot run Claude Code commands, so it reports with the diff uncommitted. Run both in its worktree, then message it to commit and open the PR. It returns to the parent without babysitting, unless it is an Autopilot-full or Autopilot-stack owner. That owner's brief assigns the babysit loop and is the ask `playbooks/babysit.md` waits for. The owner starts the loop after its code-ready report, reports merge-ready, and is exempt from the rules here and in `playbooks/babysit.md` that hold babysitting until a whole stack is built.

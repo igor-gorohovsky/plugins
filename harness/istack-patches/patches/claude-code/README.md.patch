@@ -1,5 +1,5 @@
 diff --git a/claude-code/README.md b/claude-code/README.md
-index 2fa88a2..6dc32ef 100644
+index 2fa88a2..4a39470 100644
 --- a/claude-code/README.md
 +++ b/claude-code/README.md
 @@ -4,49 +4,42 @@ i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked
@@ -37,7 +37,7 @@ index 2fa88a2..6dc32ef 100644
 -claude code prefixes plugin commands and agents, so `/igoroh-mode` is `/istack:igoroh-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/istack:setup-istack` writes your model choices to `~/.claude/rules/istack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 -
 -claude code installs a generated copy of istack, including this readme and the guide, from [`harness/istack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change istack, run `node scripts/generate-istack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
-+istack needs claude code running inside herdr: workers are herdr terminals. [`docs/workers.md`](./docs/workers.md) says how they start, how panels run, and what happens without herdr.
++istack needs claude code running inside rex or herdr: workers are terminals there. [`docs/workers.md`](./docs/workers.md) says how they start, how panels run, and what happens without either.
  
  ## get started
  
@@ -45,14 +45,14 @@ index 2fa88a2..6dc32ef 100644
  
 -1. run [`/setup-istack`](./skills/setup-istack/SKILL.md), pick a reasoning budget, and choose which models you want.
 -2. use [`/igoroh-mode`](./skills/igoroh-mode/SKILL.md) whenever you're doing anything that requires rigor.
-+1. run [`/istack:setup-istack`](./skills/setup-istack/SKILL.md). it puts `istack-worker` on your path, asks for a reasoning budget, and writes a seat (harness, model, effort) for each role to `~/.claude/rules/istack-models.md`.
++1. run [`/istack:setup-istack`](./skills/setup-istack/SKILL.md). it asks for a reasoning budget and writes a seat (harness, model, effort) for each role to `~/.claude/rules/istack-models.md`.
 +2. use [`/istack:igoroh-mode`](./skills/igoroh-mode/SKILL.md) whenever you're doing anything that requires rigor.
  
 -new here? the [istack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/igoroh-help`](./skills/igoroh-help/SKILL.md).
 +new here? the [istack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/istack:igoroh-help`](./skills/igoroh-help/SKILL.md).
  
 -that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.5 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is fable 5.2 / opus 5.5 / gemini 4 neon. [`/setup-istack`](./skills/setup-istack/SKILL.md) changes any of it.
-+that's it. the other skills are situational, and the mode skill uses them for you as needed. the role table splits work by model strength: code delegates (feature, refactoring, bug fix, perf, hillclimb) go to a fast code seat, while the hardest changes, prose, and judgment go to opus. panels mix families. `istack-worker roles` prints what each role runs right now.
++that's it. the other skills are situational, and the mode skill uses them for you as needed. the role table splits work by model strength: code delegates (feature, refactoring, bug fix, perf, hillclimb) go to a fast code seat, while the hardest changes, prose, and judgment go to opus. panels mix families. `~/.claude/rules/istack-models.md` shows what each role runs right now.
  
  ## usage
  
@@ -111,10 +111,10 @@ index 2fa88a2..6dc32ef 100644
 +[`/igoroh-mode`](./skills/igoroh-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every worker it starts.
  
 -istack also ships [`subagent_type: "igoroh-agent"`](./agents/igoroh-agent.md) as the wrapper for delegates spawned during a run. it reads `igoroh-mode` in full, including its inline principles index, before doing any work. substituting `generalPurpose` skips that read and drifts. do not spawn `igoroh-agent` to run the playbook itself.
-+every subagent is a worker: an interactive claude code, pi, or codex session in its own herdr terminal, started by [`istack-worker`](./scripts/istack-worker) from a role in `~/.claude/rules/istack-models.md`. a code delegate's brief points it at `igoroh-mode`, so it reads the principles before it writes code. workers that read slack, notion, meetings, or session transcripts run on claude code, because that data stays on claude.
++every subagent is a worker: an interactive claude code, pi, or codex session in its own rex or herdr terminal, started from a role in `~/.claude/rules/istack-models.md` by the steps in [`docs/workers.md`](./docs/workers.md). a code delegate's brief points it at `igoroh-mode`, so it reads the principles before it writes code. workers that read slack, notion, meetings, or session transcripts run on claude code, because that data stays on claude.
  
 -[`/igoroh-mode`](./skills/igoroh-mode/SKILL.md) and [`subagent_type: "igoroh-agent"`](./agents/igoroh-agent.md) route through the same wrapper.
-+fan-outs (`/swarm`, `/arena`, `/interrogate`, `/how`, `/why`, `/reflect`) run as panels: the chat starts several workers at once, retries one that ends without a report, and then reruns their findings, starts a judge from another model family, or starts a synthesizer over the reports. you watch every worker in herdr's sidebar.
++fan-outs (`/swarm`, `/arena`, `/interrogate`, `/how`, `/why`, `/reflect`) run as panels: the chat starts several workers at once, retries one that ends without a report, and then reruns their findings, starts a judge from another model family, or starts a synthesizer over the reports. you watch every worker in the multiplexer's sidebar.
  
 -istack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only comment reviewer available as `subagent_type: "comment-sicko"`. usually invoke it through [`/no-comments`](./skills/no-comments/SKILL.md), not directly.
 +[Comment Sicko](./skills/no-comments/references/comment-sicko.md) is a comment reviewer that [`/no-comments`](./skills/no-comments/SKILL.md) runs as a worker, then audits its findings.

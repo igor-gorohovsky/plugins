@@ -167,13 +167,13 @@ To watch the catch-up instead, run [`/istack:ketchup-video`](../../skills/ketchu
 - **Leading with your theory of the cause.** The agent searches wherever you pointed. Ask it to restate the problem first, then share your hunch.
 - **Taking the first design.** One attempt locks in the first shape the model thought of. Ask for prototypes or `/istack:architect` and pick from evidence.
 - **Polishing an abstract plan.** Adversarial review of a plan with no code behind it invents risks that will never happen. Settle the open questions with prototypes, then review what got built.
-- **Parallel workers in one worktree.** They overwrite each other, and nobody can tell which worker changed what. Give each worker its own git worktree as its `--cwd`, one terminal each in Herdr.
+- **Parallel workers in one worktree.** They overwrite each other, and nobody can tell which worker changed what. Give each worker its own git worktree as its directory, one terminal each in Herdr.
 - **Looping before you trust the loop.** A loop that can't verify its own work only makes unchecked work faster. Get the verification skill working first.
 - **Trusting an unvetted number.** A warm cache or a skipped code path can fake a speedup. Run `/istack:benchmark-checklist` before the number goes anywhere.
 - **Correcting the same mistake by hand.** A correction in chat helps one run. `/istack:correct` fixes the repo so no later run repeats it.
 - **Using `/istack:arena` for coverage.** `/istack:arena` repeats one design or code brief, then picks a base and grafts the best parts. `/istack:swarm` partitions slices or declared race arms and aggregates one report.
 - **Accepting every review comment.** Bots and humans both file real catches and noise in one list. `/istack:interrogate` keeps only the findings a rerun proves and lists what it dropped and why, and you can override either way.
-- **Writing a model name that isn't a seat.** A seat is one harness, model, and effort, written `<opus|sonnet|haiku|fable> <effort>`, `pi <provider>/<model> <effort>`, or `codex <model> <effort>`. `inherit-parent` runs Claude Code on its default model. There is no `auto` seat. `istack-worker roles` prints what each role runs now, and [setup](./01-setup.md) covers the roles.
+- **Writing a model name that isn't a seat.** A seat is one harness, model, and effort, written `<opus|sonnet|haiku|fable> <effort>`, `pi <provider>/<model> <effort>`, or `codex <model> <effort>`. `inherit-parent` runs Claude Code on its default model. There is no `auto` seat. `~/.claude/rules/istack-models.md` shows what each role runs now, and [setup](./01-setup.md) covers the roles.
 - **Reporting success off a green build.** A build proves it compiles. Ask for the real command, flow, stored value, or profile, and expect the evidence in the reply.
 - **Writing a `SKILL.md` freehand.** Route it through the [Authoring or modifying a skill playbook](../../skills/igoroh-mode/playbooks/authoring-a-skill.md) so validation and review happen.
 

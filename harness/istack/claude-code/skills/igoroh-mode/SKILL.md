@@ -111,7 +111,7 @@ The tracker is Notion. A repo can have a local ticket file with the database, st
 
 ## Subagents
 
-Every subagent is a worker, started per [the workers doc](../../docs/workers.md). Every worker runs the playbook too: `istack-worker` opens its first prompt with `/istack:igoroh-mode`.
+Every subagent is a worker, started per [the workers doc](../../docs/workers.md). Every worker runs the playbook too, because the workers doc opens its first prompt with this file.
 
 **Roles.** A code delegate runs on its playbook's role: `feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`. The hardest changes (cross-cutting design, gnarly concurrency, subtle algorithms) run on `hardest tasks`, whether the work needs judgment on vague intent or is a precisely specified sequence to execute to the letter. Prose and judgment run on `judgment and prose`. Verification runs on `swarm workers`. The routed skills (`how`, `why`, `arena`, `swarm`, `architect`, `interrogate`, `reflect`) name their own roles.
 
@@ -119,7 +119,7 @@ Every subagent is a worker, started per [the workers doc](../../docs/workers.md)
 
 You own every worker's result. Review the diff and write your own summary. Don't pass through what it said. A second opinion is the same brief on a seat of another family. Agreement is high-signal.
 
-**Fresh workers by default.** Give new work to a fresh worker with consolidated scope: the original brief, every later directive, and the prior worker's report and branch. This holds for a fix round, a follow-up, a retry, and the next queue item. Message an existing worker with `istack-worker send` only when the new work strictly needs state that lives in it: its uncommitted changes, or a process it still runs, such as a dev server or a babysit watcher. A stop or hold order to a running worker is not reuse. A role such as a PR owner outlives its worker. Once that worker reports, a fresh worker takes the role's next round.
+**Fresh workers by default.** Give new work to a fresh worker with consolidated scope: the original brief, every later directive, and the prior worker's report and branch. This holds for a fix round, a follow-up, a retry, and the next queue item. Message an existing worker only when the new work strictly needs state that lives in it: its uncommitted changes, or a process it still runs, such as a dev server or a babysit watcher. A stop or hold order to a running worker is not reuse. A role such as a PR owner outlives its worker. Once that worker reports, a fresh worker takes the role's next round.
 ## Writing the reply
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.

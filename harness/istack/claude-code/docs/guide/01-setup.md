@@ -23,15 +23,15 @@ Run:
 /istack:setup-istack
 ```
 
-[`/istack:setup-istack`](../../skills/setup-istack/SKILL.md) links `istack-worker` onto your PATH, detects the harnesses and models this machine can run, asks for a reasoning budget, shows you each role (code workers, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.claude/rules/istack-models.md`, a small rule that every istack skill and every worker reads.
+[`/istack:setup-istack`](../../skills/setup-istack/SKILL.md) detects the harnesses and models this machine can run, asks for a reasoning budget, shows you each role (code workers, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.claude/rules/istack-models.md`, a small rule that every istack skill and every worker reads.
 
 A seat is one harness, one model, and one effort. The rule writes a seat as `<opus|sonnet|haiku|fable> <effort>`, `pi <provider>/<model> <effort>`, `codex <model> <effort>`, or `inherit-parent`. A worker runs in a Herdr terminal on that seat's harness, so one panel can mix Claude Code, pi, and Codex.
 
 The budget sets the effort on each seat. `unlimited` is `max`, `large` is `xhigh`, `medium` is `high`, and `small` is `medium`. A higher budget thinks longer and spends more tokens.
 
-Setup writes a line for every role. A role with no line keeps `istack-worker`'s own default, so deleting a line restores that default. A rerun keeps any seat you changed. When a default changes in a later version, a rule written before the change still pins the old default, so delete that role's line, or delete the file, then run setup again.
+Setup writes a line for every role, starting from the defaults in its [Role defaults](../../skills/setup-istack/SKILL.md#role-defaults) list. A rerun keeps any seat you changed and adds a line for any role the file lacks. When a default changes in a later version, a rule written before the change still pins the old default, so delete that role's line, or delete the file, then run setup again.
 
-Set a role to `inherit-parent` to run it on the chat's own model. For a panel role the value is a list, and one worker runs per seat, so the list length sets the panel size. `arena runners`, `architect runners`, and `interrogate reviewers` are panel roles, and each keeps seats from at least two harness families so the panel stays a real second opinion. Run `istack-worker roles` at any time to see every role with the command each seat runs.
+Set a role to `inherit-parent` to run it on the chat's own model. For a panel role the value is a list, and one worker runs per seat, so the list length sets the panel size. `arena runners`, `architect runners`, and `interrogate reviewers` are panel roles, and each keeps seats from at least two harness families so the panel stays a real second opinion. Read `~/.claude/rules/istack-models.md` at any time to see every role's seats. The [workers doc](../workers.md) gives the command each seat runs.
 
 ## Accept the verification offers, or don't
 
