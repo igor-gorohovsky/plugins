@@ -1,5 +1,5 @@
 diff --git a/claude-code/README.md b/claude-code/README.md
-index 2fa88a2..4a39470 100644
+index 2fa88a2..a53e828 100644
 --- a/claude-code/README.md
 +++ b/claude-code/README.md
 @@ -4,49 +4,42 @@ i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked
@@ -96,7 +96,7 @@ index 2fa88a2..4a39470 100644
  | [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
  | [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
  | [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
-+| [`/pr`](./skills/pr/SKILL.md) | you're writing or updating a PR description. a summary, evidence, and merge danger template that shows the PR as it is now, never a log of rounds. |
++| [`/pr`](./skills/pr/SKILL.md) | you're writing or updating a PR description. the goal and summary in the open, additional information in dropdowns. it shows the PR as it is now, never a log of rounds. |
  
  </details>
  

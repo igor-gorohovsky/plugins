@@ -1,5 +1,5 @@
 diff --git a/claude-code/skills/technical-writing/SKILL.md b/claude-code/skills/technical-writing/SKILL.md
-index f25d752..6f53776 100644
+index f25d752..a675847 100644
 --- a/claude-code/skills/technical-writing/SKILL.md
 +++ b/claude-code/skills/technical-writing/SKILL.md
 @@ -6,8 +6,6 @@ disable-model-invocation: true
@@ -11,3 +11,11 @@ index f25d752..6f53776 100644
  Write so a tired engineer understands on the first read.
  
  - Cut every word that does no work.
+@@ -67,6 +65,6 @@ One document, one mode. Don't mix modes. Split and link instead.
+ ## Voice and repo specifics
+ 
+ - Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
+-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
++- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. The open part of a PR body is a briefing that a reviewer can read in under a minute, and additional information goes into dropdowns, as the `pr` skill says. Do not paste swarm logs or SHA lists. Link them.
+ - Product UI strings are not documentation. Use your product's copy guidelines for those.
+ - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

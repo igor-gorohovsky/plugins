@@ -10,12 +10,12 @@ Invoked at the end of every other playbook.
 
 **Titles.** Conventional Commits `type(scope): subject`, no trailing period. Type such as `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf`. Scope is the area, such as `artifacts` or `igoroh-mode`. When a ticket exists, its ID starts the subject, for example `feat(artifacts): AG-241 crop card previews to the page`. The subject is short and imperative. PRs are squash-merged, so the title becomes the commit on main. Update the title when the scope of the branch changes.
 
-**Descriptions.** Follow the `pr` skill (Summary, Evidence, Merge Danger). Put these lines above the first heading:
+**Descriptions.** Follow the `pr` skill: Goal or Problem and Summary in the open, everything else in dropdowns. Put these lines above the first heading:
 
 - `Ticket: <tracker url>` when a ticket exists. If the user gave the ticket ID but no URL, look it up in the tracker.
 - `Stacked on #<n>.` for a stack child.
 
-The body is a one-minute briefing for a reviewer who has the diff, and it becomes the squash commit body. Keep it short. Full SHAs, test-run logs, swarm or arena recitals, and file-by-file checklists stay out. Link an artifact when they matter. Fill the Evidence section per `../references/pr-evidence.md`. After each change to the branch, update the body, the title, and the screenshots. For a stack, update every affected layer in the same pass.
+The open part is a one-minute briefing for a reviewer who has the diff. Reading order, flows, design notes, deploy steps, evidence, and merge danger go into dropdowns. Full SHAs, test-run logs, and swarm or arena recitals stay out of both. Link an artifact when they matter. Fill the Evidence section per `../references/pr-evidence.md`. After each change to the branch, update the body, the title, and the screenshots. For a stack, update every affected layer in the same pass.
 
 **Forge.** Resolve the forge before the first PR operation and keep that choice for create, edit, view, watch, and merge. GitHub CLI (`gh`) is the default. If `command -v origin` succeeds and Origin can resolve the repository, prefer `origin pr ...`. If Origin is absent or cannot resolve the repository, stay on `gh` and record the fallback. Do not require Graphite (`gt`).
 
